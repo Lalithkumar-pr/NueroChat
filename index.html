@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroChat - AI-Powered Conversations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+            min-height: 100vh;
+        }
+
+        /* PLAIN SOLID COLORS - Artistic Warm Palette */
+        .text-terracotta { color: #C2410C; }
+        .text-deepred { color: #7F1D1D; }
+        .text-mustard { color: #CA8A04; }
+        .text-rust { color: #92400E; }
+        .text-burnt { color: #B45309; }
+        .text-ochre { color: #D97706; }
+        .text-cream { color: #F5DEB3; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        button, a, .feature-card, .pricing-card {
+            transition: all 0.3s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes float-2 {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(15px); }
+        }
+
+        .blob-1 {
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .blob-2 {
+            animation: float-2 12s infinite ease-in-out;
+        }
+
+        .blob-3 {
+            animation: pulse-glow 6s infinite ease-in-out;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-6px);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1.5px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1.5px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        nav.sticky {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-blur {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+        }
+
+        .section-divider {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .text-shimmer {
+            color: #00d4ff;
+        }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .icon-terracotta {
+            background: #C2410C;
+            color: white;
+        }
+
+        .icon-deepred {
+            background: #7F1D1D;
+            color: white;
+        }
+
+        .icon-mustard {
+            background: #CA8A04;
+            color: #0f0f0f;
+        }
+
+        .icon-rust {
+            background: #92400E;
+            color: white;
+        }
+
+        .icon-burnt {
+            background: #B45309;
+            color: white;
+        }
+
+        .icon-ochre {
+            background: #D97706;
+            color: white;
+        }
+
+        .btn-solid-terracotta {
+            background: #C2410C;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-solid-terracotta:hover {
+            background: #A23307;
+        }
+
+        .btn-solid-deepred {
+            background: #7F1D1D;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-solid-deepred:hover {
+            background: #601A1A;
+        }
+
+        .btn-solid-mustard {
+            background: #CA8A04;
+            color: #0f0f0f;
+            font-weight: bold;
+        }
+
+        .btn-solid-mustard:hover {
+            background: #B87503;
+        }
+
+        .btn-outline {
+            border: 2px solid;
+            background: transparent;
+            font-weight: bold;
+        }
+
+        .btn-outline-terracotta {
+            border-color: #C2410C;
+            color: #C2410C;
+        }
+
+        .btn-outline-terracotta:hover {
+            background: rgba(194, 65, 12, 0.1);
+        }
+
+        .btn-outline-deepred {
+            border-color: #7F1D1D;
+            color: #7F1D1D;
+        }
+
+        .btn-outline-deepred:hover {
+            background: rgba(127, 29, 29, 0.1);
+        }
+
+        .step-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            color: white;
+            margin: 0 auto 24px;
+        }
+
+        .step-circle-1 {
+            background: #C2410C;
+            color: white;
+        }
+
+        .step-circle-2 {
+            background: #7F1D1D;
+        }
+
+        .step-circle-3 {
+            background: #CA8A04;
+            color: #0f0f0f;
+        }
+
+        .testimonial-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .avatar-1 {
+            background: #C2410C;
+        }
+
+        .avatar-2 {
+            background: #7F1D1D;
+        }
+
+        .avatar-3 {
+            background: #CA8A04;
+        }
+
+        .company-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .company-1 { color: #C2410C; }
+        .company-2 { color: #7F1D1D; }
+        .company-3 { color: #CA8A04; }
+        .company-4 { color: #B45309; }
+
+        .heading-main {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: white;
+        }
+
+        .heading-sub {
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .heading-main {
+                font-size: 32px;
+            }
+            .heading-sub {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full bg-black/70 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl md:text-3xl font-black text-terracotta">NeuroChat</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="nav-link text-sm font-medium text-gray-300 hover:text-terracotta">Features</a>
+                    <a href="#pricing" class="nav-link text-sm font-medium text-gray-300 hover:text-terracotta">Pricing</a>
+                    <a href="#how-it-works" class="nav-link text-sm font-medium text-gray-300 hover:text-terracotta">How It Works</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-terracotta">Contact</a>
+                </div>
+
+                <button class="btn-primary btn-solid-terracotta py-2 md:py-3 px-6 md:px-8 rounded-lg focus:outline-none">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen md:min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 md:py-0 overflow-hidden">
+        <div class="absolute top-20 -left-40 w-96 h-96 bg-purple-900/20 rounded-full blur-3xl blob-1"></div>
+        <div class="absolute bottom-20 -right-40 w-96 h-96 bg-cyan-900/20 rounded-full blur-3xl blob-2"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="heading-main mb-6 md:mb-8 leading-tight">
+                Chat with <span class="text-terracotta">Intelligence</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-400 mb-8 md:mb-12 max-w-2xl mx-auto leading-relaxed">
+                Experience the future of conversation. NeuroChat harnesses cutting-edge AI to understand, engage, and innovate with you in real-time.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center mb-12 md:mb-20">
+                <button class="btn-primary btn-solid-terracotta py-4 px-8 md:px-12 rounded-xl text-base md:text-lg">
+                    Start Free Trial
+                </button>
+                <button class="btn-secondary btn-outline btn-outline-deepred py-4 px-8 md:px-12 rounded-xl text-base md:text-lg">
+                    View Demo
+                </button>
+            </div>
+
+            <p class="text-sm text-gray-500">✨ Join 5,000+ teams already transforming their workflows</p>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="social-proof" class="py-12 md:py-20 px-4 sm:px-6 lg:px-8 border-t section-divider">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-center text-gray-400 text-sm font-semibold mb-8 md:mb-12">TRUSTED BY INDUSTRY LEADERS</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                <div class="glass rounded-lg p-8 flex items-center justify-center hover-lift border border-red-900/20">
+                    <span class="company-name company-1">TechCorp</span>
+                </div>
+                <div class="glass rounded-lg p-8 flex items-center justify-center hover-lift border border-red-700/20">
+                    <span class="company-name company-2">InnovateLabs</span>
+                </div>
+                <div class="glass rounded-lg p-8 flex items-center justify-center hover-lift border border-yellow-700/20">
+                    <span class="company-name company-3">FutureVentures</span>
+                </div>
+                <div class="glass rounded-lg p-8 flex items-center justify-center hover-lift border border-orange-800/20">
+                    <span class="company-name company-4">VisionWorks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="heading-sub mb-4">Powerful Features</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Everything you need to build smarter conversations</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                <!-- Feature 1 - Terracotta -->
+                <div class="feature-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="icon-box icon-terracotta mb-6">⚡</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Sub-second response times powered by our optimized neural architecture. Never wait for an answer.</p>
+                </div>
+
+                <!-- Feature 2 - Deep Red -->
+                <div class="feature-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="icon-box icon-deepred mb-6">🧠</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Context Aware</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Remembers conversation history and understands nuanced context like a real human would.</p>
+                </div>
+
+                <!-- Feature 3 - Mustard -->
+                <div class="feature-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="icon-box icon-mustard mb-6">🔒</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Enterprise Security</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Bank-level encryption and compliance. Your data stays yours, always protected.</p>
+                </div>
+
+                <!-- Feature 4 - Rust -->
+                <div class="feature-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="icon-box icon-rust mb-6">🔌</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Easy Integration</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Connect with your favorite tools via API or webhooks in minutes, not weeks.</p>
+                </div>
+
+                <!-- Feature 5 - Burnt -->
+                <div class="feature-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="icon-box icon-burnt mb-6">📊</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Deep Analytics</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Rich insights and metrics to understand user behavior and optimize performance.</p>
+                </div>
+
+                <!-- Feature 6 - Ochre -->
+                <div class="feature-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="icon-box icon-ochre mb-6">🎨</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Fully Customizable</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Tailor the AI personality, tone, and behavior to match your brand perfectly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="heading-sub mb-4">How It Works</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Get up and running in three simple steps</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 md:gap-12">
+                <div class="relative text-center">
+                    <div class="step-circle step-circle-1">1</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Sign Up & Connect</h3>
+                    <p class="text-gray-400 text-sm md:text-base">Create your free account and connect your data sources in minutes.</p>
+                    <div class="hidden md:block absolute top-1/2 -right-16 transform -translate-y-1/2 text-4xl text-deepred">→</div>
+                </div>
+
+                <div class="relative text-center">
+                    <div class="step-circle step-circle-2">2</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Train Your AI</h3>
+                    <p class="text-gray-400 text-sm md:text-base">Customize behavior, tone, and knowledge base to match your brand.</p>
+                    <div class="hidden md:block absolute top-1/2 -right-16 transform -translate-y-1/2 text-4xl text-mustard">→</div>
+                </div>
+
+                <div class="text-center">
+                    <div class="step-circle step-circle-3">3</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Deploy & Scale</h3>
+                    <p class="text-gray-400 text-sm md:text-base">Go live instantly and scale from hundreds to millions of conversations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="heading-sub mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Choose the plan that works for your business</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 md:gap-10 items-start">
+                <!-- Starter Plan -->
+                <div class="pricing-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <h3 class="text-2xl font-bold mb-2 text-terracotta">Starter</h3>
+                    <p class="text-gray-400 text-sm mb-6">Perfect for testing</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-black text-terracotta">₹4999</span>
+                        <span class="text-gray-400 ml-2">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300 text-sm">
+                        <li class="flex items-center">✓ Up to 10,000 messages</li>
+                        <li class="flex items-center">✓ 1 AI chatbot</li>
+                        <li class="flex items-center">✓ Basic analytics</li>
+                        <li class="flex items-center">✓ Email support</li>
+                    </ul>
+                    <button class="btn-outline btn-outline-terracotta w-full py-3 px-4 rounded-lg">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Professional Plan (Featured) -->
+                <div class="pricing-card featured rounded-2xl p-8 md:p-10 hover-lift transform md:scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-deepred text-white text-xs font-black px-4 py-1 rounded-full">✨ MOST POPULAR</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-deepred">Professional</h3>
+                    <p class="text-gray-400 text-sm mb-6">Best for growing teams</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-black text-deepred">₹9999</span>
+                        <span class="text-gray-400 ml-2">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300 text-sm">
+                        <li class="flex items-center">✓ Unlimited messages</li>
+                        <li class="flex items-center">✓ Up to 10 AI chatbots</li>
+                        <li class="flex items-center">✓ Advanced analytics</li>
+                        <li class="flex items-center">✓ Priority support</li>
+                        <li class="flex items-center">✓ Custom integrations</li>
+                    </ul>
+                    <button class="btn-primary btn-solid-deepred w-full py-3 px-4 rounded-lg">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card rounded-2xl p-8 md:p-10 hover-lift">
+                    <h3 class="text-2xl font-bold mb-2 text-mustard">Enterprise</h3>
+                    <p class="text-gray-400 text-sm mb-6">For large organizations</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-black text-mustard">Custom</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300 text-sm">
+                        <li class="flex items-center">✓ Everything in Pro</li>
+                        <li class="flex items-center">✓ Unlimited chatbots</li>
+                        <li class="flex items-center">✓ Dedicated support team</li>
+                        <li class="flex items-center">✓ SLA guarantees</li>
+                        <li class="flex items-center">✓ Custom training</li>
+                    </ul>
+                    <button class="btn-outline" style="border-color: #CA8A04; color: #CA8A04;" class="w-full py-3 px-4 rounded-lg">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="heading-sub mb-4">What Users Love</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Real feedback from our community</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                <!-- Testimonial 1 -->
+                <div class="glass rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="testimonial-avatar avatar-1 mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Sarah Chen</h4>
+                            <p class="text-gray-400 text-sm">CEO, TechStartup Inc</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed italic">
+                        "NeuroChat transformed how we handle customer support. Reduced response times by 80% and our customers love the intelligent responses."
+                    </p>
+                    <div class="mt-4 text-terracotta">★★★★★</div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="testimonial-avatar avatar-2 mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Marcus Johnson</h4>
+                            <p class="text-gray-400 text-sm">Product Lead, DataFlow</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed italic">
+                        "The customization options are incredible. We tailored NeuroChat to sound exactly like our brand voice. Best decision we made."
+                    </p>
+                    <div class="mt-4 text-deepred">★★★★★</div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass rounded-2xl p-8 md:p-10 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="testimonial-avatar avatar-3 mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Elena Rodriguez</h4>
+                            <p class="text-gray-400 text-sm">Operations Manager, CloudSync</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed italic">
+                        "Implementation was seamless. The team was supportive every step of the way. NeuroChat is now at the heart of our operations."
+                    </p>
+                    <div class="mt-4 text-mustard">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="final-cta" class="relative py-20 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="absolute inset-0 bg-purple-950/20 blur-3xl"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-900/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-900/30 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="heading-main mb-6 md:mb-8">
+                Ready to Transform Your <span class="text-terracotta">Conversations</span>?
+            </h2>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                Join thousands of teams already using NeuroChat to deliver smarter, faster, and more human conversations.
+            </p>
+            <button class="btn-primary btn-solid-terracotta py-4 md:py-6 px-10 md:px-16 rounded-2xl text-lg md:text-xl hover-lift">
+                Start Your Free Trial
+            </button>
+            <p class="text-gray-500 text-sm mt-6">No credit card required • 14-day free trial • Cancel anytime</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t section-divider py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <h3 class="text-2xl font-black text-terracotta mb-4">NeuroChat</h3>
+                    <p class="text-gray-400 text-sm">Revolutionizing conversations with AI.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-terracotta">Product</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#features" class="hover:text-terracotta transition">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-terracotta transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-terracotta transition">API Docs</a></li>
+                        <li><a href="#" class="hover:text-terracotta transition">Status</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-deepred">Company</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-deepred transition">About</a></li>
+                        <li><a href="#" class="hover:text-deepred transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-deepred transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-deepred transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-mustard">Legal</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-mustard transition">Privacy</a></li>
+                        <li><a href="#" class="hover:text-mustard transition">Terms</a></li>
+                        <li><a href="#" class="hover:text-mustard transition">Security</a></li>
+                        <li><a href="#" class="hover:text-mustard transition">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t section-divider pt-12">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="flex gap-6 mb-6 md:mb-0">
+                        <a href="#" class="text-gray-400 hover:text-terracotta transition font-semibold">Twitter</a>
+                        <a href="#" class="text-gray-400 hover:text-deepred transition font-semibold">GitHub</a>
+                        <a href="#" class="text-gray-400 hover:text-mustard transition font-semibold">LinkedIn</a>
+                        <a href="#" class="text-gray-400 hover:text-rust transition font-semibold">Discord</a>
+                    </div>
+                    <p class="text-gray-500 text-sm">© 2025 NeuroChat. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
